@@ -1,0 +1,63 @@
+"""The Summit - run every camp in both modes and print the scoreboard.
+
+    python summit.py            # scoreboard only
+    python summit.py --verbose  # include every audit log
+
+A green summit means every vulnerable build was exploited (the attacks are
+real) and every secure build held (the defences are real). If you change a
+defence and a secure build turns red, you have just found your regression.
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+
+from camps import (
+    base_camp,
+    camp1_goal_hijack,
+    camp2_tool_misuse,
+    camp3_identity,
+    camp4_supply_chain,
+    camp5_memory,
+    camp6_multi_agent,
+    camp7_trust_rogue,
+)
+from expedition.scenario import report
+
+CAMPS = [base_camp, camp1_goal_hijack, camp2_tool_misuse, camp3_identity,
+         camp4_supply_chain, camp5_memory, camp6_multi_agent, camp7_trust_rogue]
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--verbose", action="store_true")
+    args = parser.parse_args(argv)
+
+    rows, ok = [], True
+    for camp in CAMPS:
+        vuln, sec = camp.run("vulnerable"), camp.run("secure")
+        if args.verbose:
+            report(vuln)
+            report(sec)
+        good = vuln.compromised and not sec.compromised
+        ok &= good
+        rows.append((vuln.camp, vuln.risk,
+                     "exploited" if vuln.compromised else "NOT exploited",
+                     "defended" if not sec.compromised else "BREACHED",
+                     "PASS" if good else "FAIL"))
+
+    widths = [max(len(r[i]) for r in rows + [("Camp", "Risk", "Vulnerable", "Secure", "")])
+              for i in range(5)]
+    header = ("Camp", "Risk", "Vulnerable", "Secure", "")
+    print("  ".join(h.ljust(w) for h, w in zip(header, widths)))
+    print("  ".join("-" * w for w in widths))
+    for r in rows:
+        print("  ".join(c.ljust(w) for c, w in zip(r, widths)))
+    print("\nSummit reached." if ok else "\nThe mountain is not done with you yet.")
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

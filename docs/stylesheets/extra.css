@@ -1,0 +1,121 @@
+/* ---------- Palette: glacier night, ice, and a summit flag ---------- */
+:root {
+  --ae-night: #0b1f33;
+  --ae-deep: #173349;
+  --ae-ridge: #1d4e6e;
+  --ae-ice: #5fb4d9;
+  --ae-snow: #eaf6fc;
+  --ae-flag: #ff7a45;
+  --ae-safe: #2fb37f;
+  --ae-danger: #e5484d;
+}
+
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: var(--ae-night);
+  --md-primary-fg-color--light: var(--ae-ridge);
+  --md-primary-fg-color--dark: #06121e;
+  --md-accent-fg-color: var(--ae-flag);
+  --md-typeset-a-color: #1b6f9a;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: var(--ae-night);
+  --md-primary-fg-color--light: var(--ae-ridge);
+  --md-primary-fg-color--dark: #06121e;
+  --md-accent-fg-color: var(--ae-flag);
+  --md-default-bg-color: #0e1a26;
+  --md-typeset-a-color: var(--ae-ice);
+}
+
+.md-header, .md-tabs { background-color: var(--ae-night); }
+
+/* ---------- Hero ---------- */
+.ae-hero {
+  margin: -1.2rem -0.8rem 2rem;
+  padding: 4.5rem 2rem 3.5rem;
+  text-align: center;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 70% -10%, rgba(95, 180, 217, .35), transparent 60%),
+    linear-gradient(180deg, var(--ae-night) 0%, var(--ae-ridge) 100%);
+  border-radius: 0 0 1.2rem 1.2rem;
+  position: relative;
+  overflow: hidden;
+}
+.ae-hero::after { /* mountain silhouette */
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: 0; height: 90px;
+  background: var(--md-default-bg-color);
+  clip-path: polygon(0 100%, 0 70%, 12% 40%, 22% 62%, 35% 18%, 47% 55%, 58% 30%, 70% 60%, 82% 8%, 92% 45%, 100% 30%, 100% 100%);
+  opacity: 1;
+}
+.ae-hero h1 {
+  color: #fff;
+  font-weight: 800;
+  font-size: 2.6rem;
+  letter-spacing: -0.02em;
+  margin: 0 0 .6rem;
+}
+.ae-hero .ae-kicker {
+  display: inline-block;
+  font-size: .72rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ae-snow);
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 999px;
+  padding: .25rem .9rem;
+  margin-bottom: 1.1rem;
+}
+.ae-hero p { color: #d8eef8; font-size: 1.05rem; max-width: 40rem; margin: 0 auto 1.6rem; }
+.ae-hero .ae-tagline { font-style: italic; color: #bfe3f2; font-size: .95rem; margin-bottom: 2rem; }
+.ae-hero .md-button { margin: .3rem; color: #fff; border-color: rgba(255,255,255,.6); position: relative; z-index: 1; }
+.ae-hero .md-button--primary { background: var(--ae-flag); border-color: var(--ae-flag); color: #fff; }
+.ae-hero .md-button:hover { background: #fff; color: var(--ae-night); border-color: #fff; }
+
+/* ---------- Stats strip ---------- */
+.ae-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 2.5rem; margin: 0 0 2.5rem; text-align: center; }
+.ae-stats div strong { display: block; font-size: 1.8rem; font-weight: 800; color: var(--ae-flag); line-height: 1.1; }
+.ae-stats div span { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; opacity: .75; }
+
+/* ---------- Cards ---------- */
+.md-typeset .grid.cards > ul > li, .md-typeset .grid > .card {
+  border-radius: .8rem;
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.md-typeset .grid.cards > ul > li:hover {
+  transform: translateY(-3px);
+  border-color: var(--ae-ice);
+  box-shadow: 0 10px 24px rgba(11, 31, 51, .15);
+}
+.ae-tags { font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; opacity: .7; }
+
+/* ---------- Risk chips ---------- */
+.ae-chip {
+  display: inline-block;
+  font-size: .68rem; font-weight: 700; letter-spacing: .04em;
+  padding: .1rem .55rem; border-radius: 999px;
+  background: var(--ae-night); color: #fff; margin-right: .25rem;
+}
+.ae-chip--flag { background: var(--ae-flag); }
+
+/* ---------- Route map ---------- */
+.ae-map img { width: 100%; border-radius: .9rem; box-shadow: 0 12px 30px rgba(11, 31, 51, .25); }
+
+/* ---------- Step headings in camp pages ---------- */
+.md-typeset h2[id^="step"] { border-left: 4px solid var(--ae-flag); padding-left: .6rem; }
+
+/* ---------- Verdicts ---------- */
+.ae-exploited { color: var(--ae-danger); font-weight: 800; }
+.ae-defended { color: var(--ae-safe); font-weight: 800; }
+
+/* ---------- Camp header strip ---------- */
+.ae-camp-meta { font-size: .78rem; margin: -.4rem 0 1.4rem; opacity: .9; }
+.ae-camp-meta, .ae-camp-meta > p { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.6rem; }
+.ae-camp-meta > p { margin: 0; }
+.ae-camp-meta span:not(.ae-chip)::before { content: "▲ "; color: var(--ae-flag); }
+
+@media screen and (max-width: 44.9375em) {
+  .ae-hero h1 { font-size: 1.9rem; }
+  .ae-hero { padding: 3rem 1rem 3rem; }
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="The Agentic Expedition">
+  <path d="M4 54 L24 18 L32 30 L40 14 L60 54 Z" fill="#e8f4fa"/>
+  <path d="M24 18 L29 27 L26 26 L22 30 L19 27 Z M40 14 L46 26 L42 24 L39 28 L35 24 Z" fill="#ffffff"/>
+  <path d="M4 54 L24 18 L32 30 L40 14 L60 54" fill="none" stroke="#0b1f33" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M40 14 L40 4 L50 7 L40 10" fill="#ff7a45" stroke="#0b1f33" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="32" cy="44" r="7" fill="#0b1f33"/>
+  <path d="M28.5 44 L31 46.5 L35.5 41.5" fill="none" stroke="#5fd4a0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,118 @@
+site_name: The Agentic Expedition
+site_description: >-
+  A hands-on, break-it-then-fix-it workshop for securing agentic AI,
+  mapped to the OWASP Top 10 for Agentic Applications 2026.
+site_url: https://akashtalole.github.io/The-Agentic-Expedition/
+repo_url: https://github.com/akashtalole/The-Agentic-Expedition
+repo_name: akashtalole/The-Agentic-Expedition
+edit_uri: edit/main/docs/
+copyright: Copyright &copy; 2026 Akash Talole &middot; MIT License &middot; Not an official OWASP project
+
+theme:
+  name: material
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  font:
+    text: Inter
+    code: JetBrains Mono
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - navigation.instant
+    - navigation.instant.progress
+    - navigation.tracking
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+    - content.action.edit
+  icon:
+    repo: fontawesome/brands/github
+
+extra_css:
+  - stylesheets/extra.css
+
+nav:
+  - Home: index.md
+  - Before You Climb:
+      - prerequisites.md
+      - The Risk Map: owasp-map.md
+  - The Journey:
+      - Base Camp: camps/base-camp.md
+      - Camp 1 - Goal Hijack Glacier: camps/camp-1-goal-hijack.md
+      - Camp 2 - Toolsmith's Ridge: camps/camp-2-tool-misuse.md
+      - Camp 3 - Identity Icefall: camps/camp-3-identity.md
+      - Camp 4 - Supply Line Pass: camps/camp-4-supply-chain.md
+      - Camp 5 - Memory Moraine: camps/camp-5-memory.md
+      - Camp 6 - Whispering Col: camps/camp-6-multi-agent.md
+      - Camp 7 - Observation Peak: camps/camp-7-trust-rogue.md
+      - The Summit: camps/summit.md
+  - Resources:
+      - Defence Field Guide: resources/field-guide.md
+      - Facilitator Guide: resources/facilitator-guide.md
+      - Contributing: resources/contributing.md
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.betterem
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.snippets:
+      base_path: [".", "labs"]
+      check_paths: true
+      dedent_subsections: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/akashtalole/The-Agentic-Expedition
+    - icon: fontawesome/solid/shield-halved
+      link: https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/
+      name: OWASP Top 10 for Agentic Applications 2026

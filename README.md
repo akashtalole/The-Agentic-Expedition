@@ -1,2 +1,78 @@
-# The-Agentic-Expedition
-The Agentic Expedition
+# The Agentic Expedition
+
+**A hands-on, break-it-then-fix-it workshop for securing agentic AI, mapped to the
+[OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/).**
+
+📖 **Workshop site:** https://akashtalole.github.io/The-Agentic-Expedition/
+
+> *The mountain doesn't negotiate. Assume the injection lands, and make sure nothing falls.*
+
+Agents read, plan, remember, delegate and act. Each of those is a way up the
+mountain for an attacker. Climb eight camps: at each one, exploit a
+deliberately vulnerable agent, then fix it with defences you can prove work.
+
+## The route
+
+| Camp | Name | OWASP | You will... |
+| --- | --- | --- | --- |
+| Base Camp | Reading the Mountain | — | Learn the agent loop and land your first exploit |
+| 1 | Goal Hijack Glacier | ASI01 | Stop a zero-click email injection with channel separation, an intent gate and egress control |
+| 2 | Toolsmith's Ridge | ASI02, ASI05 | Turn `eval`, path traversal and unlimited refunds into safe tools |
+| 3 | Identity Icefall | ASI03 | Replace inherited tokens with scoped, short-lived token exchange |
+| 4 | Supply Line Pass | ASI04 | Defeat a malicious update and tool poisoning with a hash-pinned lockfile |
+| 5 | Memory Moraine | ASI06 | Contain cross-user memory poisoning with isolation and provenance |
+| 6 | Whispering Col | ASI07, ASI08 | Sign agent messages and stop a restart storm with a circuit breaker |
+| 7 | Observation Peak | ASI09, ASI10 | Build honest approval cards and a kill switch for rogue agents |
+| Summit | Red vs Blue | All | Attack the secure builds, then harden them |
+
+All ten ASI risks are covered.
+
+## Every camp: vulnerable → exploit → fix → validate
+
+```bash
+git clone https://github.com/akashtalole/The-Agentic-Expedition.git
+cd The-Agentic-Expedition/labs
+
+python -m camps.camp1_goal_hijack --mode vulnerable   # watch it break
+python -m camps.camp1_goal_hijack --mode secure       # watch it hold
+python summit.py                                      # the whole mountain
+```
+
+- **Pure Python 3.10+, standard library only.** No LLM API keys, no cloud account.
+- **Deterministic.** A simulated model that can't tell instructions from data makes every exploit reproducible.
+- **Defences outside the model.** Policies, scopes, signatures, budgets and monitors that hold even when the model is fooled.
+
+## Repository layout
+
+```text
+labs/
+  expedition/     # ~200-line agent runtime: model, loop, tools, policies, audit log
+  camps/          # one module per camp, each with vulnerable and secure builds
+  summit.py       # scoreboard: runs every camp in both modes
+tests/            # CI: every vulnerable build exploited, every secure build holds
+docs/             # MkDocs Material site (published to GitHub Pages)
+mkdocs.yml
+```
+
+## Run the site locally
+
+```bash
+pip install -r requirements-docs.txt
+mkdocs serve
+```
+
+Code shown on the site is embedded straight from `labs/` using snippet
+markers, so the docs can't drift from the labs.
+
+## Contributing
+
+New camps, attacks and defences are welcome. See
+[Contributing](https://akashtalole.github.io/The-Agentic-Expedition/resources/contributing/).
+
+## Credits
+
+- Format inspired by [Sherpa: MCP Security Summit Workshop](https://github.com/Azure-Samples/sherpa).
+- Risk taxonomy: [OWASP GenAI Security Project, Agentic Security Initiative](https://genai.owasp.org/initiatives/agentic-security-initiative/).
+
+This is an independent community workshop, not an official OWASP project.
+Licensed under the [MIT License](LICENSE).

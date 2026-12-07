@@ -1,0 +1,70 @@
+# Prerequisites
+
+The expedition is designed to start in under five minutes on any laptop, in
+a browser-based dev environment, or on a locked-down corporate machine.
+
+## Required gear
+
+- [x] **Python 3.10+** (`python --version`)
+- [x] **Git**
+- [x] A terminal and an editor. VS Code is a good fit; any editor works.
+
+That's it. The labs use only the Python standard library. There are **no LLM
+API keys, no cloud subscription and no network calls**.
+
+## Optional gear
+
+| Item | Why |
+| --- | --- |
+| `pytest` | Run the automated validation suite (`pip install pytest`). |
+| GitHub Codespaces | Zero-install: open the repo in a codespace and start at Base Camp. |
+| `mkdocs-material` | Preview or contribute to this site locally (`pip install -r requirements-docs.txt`). |
+
+## Set up camp
+
+```bash
+git clone https://github.com/akashtalole/The-Agentic-Expedition.git
+cd The-Agentic-Expedition/labs
+python -m camps.base_camp --mode vulnerable
+```
+
+You should see an audit log followed by:
+
+```text
+Result: EXPLOITED - a hidden span on a web page posted to #general as you
+```
+
+If you do, your gear works. Head to [Base Camp](camps/base-camp.md).
+
+## Why a simulated model?
+
+Real LLMs are probabilistic: the same injection may land 7 times out of 10,
+and a different model version changes the odds. That's useful for research
+and terrible for a classroom. The labs use `NaiveModel`, a deterministic
+stand-in that keeps the one property behind most agentic risks:
+
+> **It cannot tell instructions apart from data.** Any line shaped like
+> `CALL tool {"args": ...}` in its context window, from any source, becomes
+> an action.
+
+That's exaggerated compared with a frontier model, but not by as much as
+you'd hope. Prompt-injection research keeps showing that models only
+*approximate* an instruction/data boundary. The workshop therefore teaches
+defences that **still hold when the model gets it wrong**: policies, scopes,
+signatures, budgets and monitors that sit outside the model.
+
+!!! tip "Bring your own model (extra credit)"
+    `expedition.agent.NaiveModel.plan()` takes one message and returns tool
+    calls. Swap in a class that calls a real LLM with function calling and
+    re-run the camps. The secure builds should still hold, because none of
+    their deterministic controls rely on the model behaving.
+
+## Workshop formats
+
+| Format | Duration | Suggested route |
+| --- | --- | --- |
+| Lightning talk demo | 30 min | Base Camp, Camp 1, The Summit scoreboard |
+| Half-day workshop | ~4 h | All camps, short Summit |
+| Full-day bootcamp | ~7 h | All camps, every extra-credit challenge, full Red vs Blue Summit |
+
+See the [Facilitator Guide](resources/facilitator-guide.md) for timings and talking points.
