@@ -19,6 +19,7 @@ every one, then rope it back together with defences you can prove work.
 
 [Begin the ascent :material-hiking:](camps/base-camp.md){ .md-button .md-button--primary }
 [See the risk map](owasp-map.md){ .md-button }
+[Azure Security Guide](guide/index.md){ .md-button }
 
 </div>
 
@@ -198,6 +199,16 @@ python summit.py                # the whole mountain at a glance
 ```
 
 Python 3.10 or newer is all you need. See [Prerequisites](prerequisites.md) for the details.
+
+## Take it to production on Azure
+
+The camps teach each risk with a simulated agent. The companion
+**[Agentic AI Security Guidance for Azure](guide/index.md)** maps the same
+ten risks to Azure services, with Bicep, API Management policy and Python
+samples, KQL detections and review checklists.
+
+[Open the Azure guide :material-microsoft-azure:](guide/index.md){ .md-button }
+[Secure Agent Baseline](guide/start/baseline.md){ .md-button }
 
 ## Who should climb
 

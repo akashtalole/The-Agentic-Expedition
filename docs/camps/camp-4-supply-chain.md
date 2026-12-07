@@ -106,6 +106,10 @@ closed on an unverified dependency is a feature.
 | Provenance | Signed artefacts and attestations (Sigstore, SLSA), SBOMs and AI-BOMs |
 | — | Running third-party tools in sandboxes with no access to secrets they don't need |
 
+!!! info "Go deeper in the Azure guide"
+    Azure services, Bicep and policy samples, KQL detections and a review
+    checklist for this camp's risks: [ASI04 Supply Chain](../guide/risks/asi04-supply-chain.md).
+
 ## Teaching points
 
 1. **Tool metadata is part of your prompt.** Review and pin it like code.

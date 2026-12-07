@@ -105,6 +105,10 @@ Result: DEFENDED - forgery and replay rejected; breaker stopped the loop after 3
 | Circuit breaker | Rate limits, concurrency caps, error budgets, automatic pause with human escalation |
 | Scale floor | Change-management guardrails: destructive infra changes need approval, whoever asks |
 
+!!! info "Go deeper in the Azure guide"
+    Azure services, Bicep and policy samples, KQL detections and a review
+    checklist for this camp's risks: [ASI07 Inter-Agent Communication](../guide/risks/asi07-inter-agent-communication.md) · [ASI08 Cascading Failures](../guide/risks/asi08-cascading-failures.md).
+
 ## Teaching points
 
 1. **Agent messages are commands.** Authenticate them like API calls, not like chat.

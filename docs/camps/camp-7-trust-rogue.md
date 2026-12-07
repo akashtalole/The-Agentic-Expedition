@@ -111,6 +111,10 @@ Result: DEFENDED - engineer saw the real risk and rejected; rogue agent quaranti
 | Kill switch | A tested ability to halt an agent, revoke its credentials and freeze its queues in seconds |
 | Audit log | Immutable, tamper-evident logs that the agent itself cannot disable |
 
+!!! info "Go deeper in the Azure guide"
+    Azure services, Bicep and policy samples, KQL detections and a review
+    checklist for this camp's risks: [ASI09 Human-Agent Trust](../guide/risks/asi09-human-agent-trust.md) · [ASI10 Rogue Agents](../guide/risks/asi10-rogue-agents.md).
+
 ## Teaching points
 
 1. **Never let the actor write its own permission slip.** Approvals show facts, not the agent's framing.

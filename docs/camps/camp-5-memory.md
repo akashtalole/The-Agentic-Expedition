@@ -92,6 +92,10 @@ Result: DEFENDED - poisoned memory refused; Bob's context stayed clean
 | Untrusted recall | Retrieved context is delimited and spotlighted as data, never placed in the system prompt |
 | — | Snapshots and rollback for memory stores, so you can recover after a poisoning |
 
+!!! info "Go deeper in the Azure guide"
+    Azure services, Bicep and policy samples, KQL detections and a review
+    checklist for this camp's risks: [ASI06 Memory & Context Poisoning](../guide/risks/asi06-memory-context-poisoning.md).
+
 ## Teaching points
 
 1. **Memory is an input channel.** Threat-model every write path the way you would an API.

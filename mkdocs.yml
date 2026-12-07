@@ -68,6 +68,26 @@ nav:
       - Camp 6 - Whispering Col: camps/camp-6-multi-agent.md
       - Camp 7 - Observation Peak: camps/camp-7-trust-rogue.md
       - The Summit: camps/summit.md
+  - Azure Guide:
+      - Overview: guide/index.md
+      - Start here:
+          - Secure Agent Baseline: guide/start/baseline.md
+          - Reference Architecture: guide/start/reference-architecture.md
+      - OWASP Agentic Top 10:
+          - ASI01 Agent Goal Hijack: guide/risks/asi01-agent-goal-hijack.md
+          - ASI02 Tool Misuse: guide/risks/asi02-tool-misuse.md
+          - ASI03 Identity & Privilege Abuse: guide/risks/asi03-identity-privilege-abuse.md
+          - ASI04 Supply Chain: guide/risks/asi04-supply-chain.md
+          - ASI05 Unexpected Code Execution: guide/risks/asi05-unexpected-code-execution.md
+          - ASI06 Memory & Context Poisoning: guide/risks/asi06-memory-context-poisoning.md
+          - ASI07 Inter-Agent Communication: guide/risks/asi07-inter-agent-communication.md
+          - ASI08 Cascading Failures: guide/risks/asi08-cascading-failures.md
+          - ASI09 Human-Agent Trust: guide/risks/asi09-human-agent-trust.md
+          - ASI10 Rogue Agents: guide/risks/asi10-rogue-agents.md
+      - Reference:
+          - Azure Services Matrix: guide/azure-services.md
+          - Crosswalk: guide/crosswalk.md
+          - Glossary: guide/glossary.md
   - Resources:
       - Defence Field Guide: resources/field-guide.md
       - Facilitator Guide: resources/facilitator-guide.md

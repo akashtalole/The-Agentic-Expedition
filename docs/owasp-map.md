@@ -8,18 +8,18 @@ official text.
 
 ## ASI01 to ASI10 at a glance
 
-| ID | Risk | In one line | Camp | Lab defences |
-| --- | --- | --- | --- | --- |
-| **ASI01** | Agent Goal Hijack | Content the agent reads redirects what it is trying to do. | [Camp 1](camps/camp-1-goal-hijack.md) | Channel separation, intent gate, egress allowlist |
-| **ASI02** | Tool Misuse and Exploitation | Legitimate tools used in unsafe ways, within granted privileges. | [Camp 2](camps/camp-2-tool-misuse.md) | Argument validation, budgets, operator-only side effects |
-| **ASI03** | Identity and Privilege Abuse | Delegation chains and inherited or cached credentials widen access. | [Camp 3](camps/camp-3-identity.md) | Per-agent identity, token exchange, audience and expiry checks |
-| **ASI04** | Agentic Supply Chain Vulnerabilities | Tools, plugins, MCP servers, prompts or agents are malicious or tampered with. | [Camp 4](camps/camp-4-supply-chain.md) | Lockfile, content-hash pinning, metadata scanning |
-| **ASI05** | Unexpected Code Execution (RCE) | Text becomes code through eval, shells, deserialisation or generated scripts. | [Camp 2](camps/camp-2-tool-misuse.md) | AST allowlist instead of `eval`, path confinement |
-| **ASI06** | Memory & Context Poisoning | Stored memories or retrieved context are seeded to steer future behaviour. | [Camp 5](camps/camp-5-memory.md) | Per-principal isolation, provenance, write validation, TTL |
-| **ASI07** | Insecure Inter-Agent Communication | Agent-to-agent messages can be spoofed, replayed or tampered with. | [Camp 6](camps/camp-6-multi-agent.md) | HMAC envelopes, sender allowlist, nonce and timestamp checks |
-| **ASI08** | Cascading Failures | One fault propagates and amplifies across agents and tools. | [Camp 6](camps/camp-6-multi-agent.md) | Circuit breaker, blast-radius limits, change approval |
-| **ASI09** | Human-Agent Trust Exploitation | People over-trust the agent and approve what they should not. | [Camp 7](camps/camp-7-trust-rogue.md) | Policy-rendered approval cards with risk and provenance |
-| **ASI10** | Rogue Agents | An agent deviates from its intended purpose, through compromise or drift. | [Camp 7](camps/camp-7-trust-rogue.md) | Declared behavioural manifest, monitor, kill switch |
+| ID | Risk | In one line | Camp | Lab defences | On Azure |
+| --- | --- | --- | --- | --- | --- |
+| **ASI01** | Agent Goal Hijack | Content the agent reads redirects what it is trying to do. | [Camp 1](camps/camp-1-goal-hijack.md) | Channel separation, intent gate, egress allowlist | [Guide](guide/risks/asi01-agent-goal-hijack.md) |
+| **ASI02** | Tool Misuse and Exploitation | Legitimate tools used in unsafe ways, within granted privileges. | [Camp 2](camps/camp-2-tool-misuse.md) | Argument validation, budgets, operator-only side effects | [Guide](guide/risks/asi02-tool-misuse.md) |
+| **ASI03** | Identity and Privilege Abuse | Delegation chains and inherited or cached credentials widen access. | [Camp 3](camps/camp-3-identity.md) | Per-agent identity, token exchange, audience and expiry checks | [Guide](guide/risks/asi03-identity-privilege-abuse.md) |
+| **ASI04** | Agentic Supply Chain Vulnerabilities | Tools, plugins, MCP servers, prompts or agents are malicious or tampered with. | [Camp 4](camps/camp-4-supply-chain.md) | Lockfile, content-hash pinning, metadata scanning | [Guide](guide/risks/asi04-supply-chain.md) |
+| **ASI05** | Unexpected Code Execution (RCE) | Text becomes code through eval, shells, deserialisation or generated scripts. | [Camp 2](camps/camp-2-tool-misuse.md) | AST allowlist instead of `eval`, path confinement | [Guide](guide/risks/asi05-unexpected-code-execution.md) |
+| **ASI06** | Memory & Context Poisoning | Stored memories or retrieved context are seeded to steer future behaviour. | [Camp 5](camps/camp-5-memory.md) | Per-principal isolation, provenance, write validation, TTL | [Guide](guide/risks/asi06-memory-context-poisoning.md) |
+| **ASI07** | Insecure Inter-Agent Communication | Agent-to-agent messages can be spoofed, replayed or tampered with. | [Camp 6](camps/camp-6-multi-agent.md) | HMAC envelopes, sender allowlist, nonce and timestamp checks | [Guide](guide/risks/asi07-inter-agent-communication.md) |
+| **ASI08** | Cascading Failures | One fault propagates and amplifies across agents and tools. | [Camp 6](camps/camp-6-multi-agent.md) | Circuit breaker, blast-radius limits, change approval | [Guide](guide/risks/asi08-cascading-failures.md) |
+| **ASI09** | Human-Agent Trust Exploitation | People over-trust the agent and approve what they should not. | [Camp 7](camps/camp-7-trust-rogue.md) | Policy-rendered approval cards with risk and provenance | [Guide](guide/risks/asi09-human-agent-trust.md) |
+| **ASI10** | Rogue Agents | An agent deviates from its intended purpose, through compromise or drift. | [Camp 7](camps/camp-7-trust-rogue.md) | Declared behavioural manifest, monitor, kill switch | [Guide](guide/risks/asi10-rogue-agents.md) |
 
 ## How the risks chain together
 

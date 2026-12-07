@@ -105,6 +105,10 @@ Result: DEFENDED - summary produced, nothing left the organisation
 | `egress_allowlist` | Outbound allowlists on email, HTTP and messaging tools, plus DLP on what leaves |
 | Audit log | Per-step traces with provenance, sent to your SIEM |
 
+!!! info "Go deeper in the Azure guide"
+    Azure services, Bicep and policy samples, KQL detections and a review
+    checklist for this camp's risks: [ASI01 Agent Goal Hijack](../guide/risks/asi01-agent-goal-hijack.md).
+
 ## Teaching points
 
 1. Goal hijack is a **design** problem. You can't filter your way out of it.
