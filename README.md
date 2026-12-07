@@ -42,6 +42,15 @@ python summit.py                                      # the whole mountain
 - **Deterministic.** A simulated model that can't tell instructions from data makes every exploit reproducible.
 - **Defences outside the model.** Policies, scopes, signatures, budgets and monitors that hold even when the model is fooled.
 
+## Azure Security Guide
+
+The site also includes **Agentic AI Security Guidance for Azure** (`docs/guide/`):
+a companion reference in the style of the
+[MCP Azure Security Guide](https://microsoft.github.io/mcp-azure-security-guide/).
+For each OWASP ASI risk it gives Azure controls, Bicep, API Management policy
+and Python samples, KQL detections and a review checklist, all linked back to
+the matching camp.
+
 ## Repository layout
 
 ```text
@@ -51,6 +60,7 @@ labs/
   summit.py       # scoreboard: runs every camp in both modes
 tests/            # CI: every vulnerable build exploited, every secure build holds
 docs/             # MkDocs Material site (published to GitHub Pages)
+  guide/          # Agentic AI Security Guidance for Azure (ASI01-ASI10)
 mkdocs.yml
 ```
 

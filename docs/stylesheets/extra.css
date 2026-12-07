@@ -119,3 +119,35 @@
   .ae-hero h1 { font-size: 1.9rem; }
   .ae-hero { padding: 3rem 1rem 3rem; }
 }
+
+/* ---------- Azure guide: coverage badges ---------- */
+.ae-badge {
+  display: inline-block; font-size: .66rem; font-weight: 700; letter-spacing: .05em;
+  text-transform: uppercase; padding: .12rem .6rem; border-radius: .3rem; margin-right: .3rem;
+  border: 1px solid currentColor;
+}
+.ae-badge--full { color: #1f8a5c; }
+.ae-badge--partial { color: #b7791f; }
+.ae-badge--new { color: #6b46c1; }
+.ae-badge--id { color: #fff; background: var(--ae-night); border-color: var(--ae-night); }
+[data-md-color-scheme="slate"] .ae-badge--id { background: var(--ae-ridge); border-color: var(--ae-ridge); }
+.ae-services { font-size: .72rem; opacity: .85; margin: .2rem 0 1.2rem; }
+
+/* Lifecycle strip */
+.ae-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .5rem; margin: 1rem 0 2rem; }
+.ae-strip div {
+  border-radius: .6rem; padding: .7rem .8rem; font-size: .72rem;
+  background: var(--md-code-bg-color); border-top: 3px solid var(--ae-ice);
+}
+.ae-strip strong { display: block; font-size: .82rem; margin-bottom: .2rem; }
+.ae-hero--guide { background:
+    radial-gradient(ellipse at 20% -10%, rgba(255, 122, 69, .25), transparent 55%),
+    linear-gradient(180deg, #0b2540 0%, #12466b 100%); }
+
+/* Azure services matrix: compact risk columns, readable service names */
+.ae-matrix table:not([class]) th, .ae-matrix table:not([class]) td { padding: .5em .6em; }
+.ae-matrix table:not([class]) td:first-child { min-width: 15rem; }
+.ae-matrix table:not([class]) td:not(:first-child), .ae-matrix table:not([class]) th:not(:first-child) { width: 2.4rem; }
+.md-typeset .ae-matrix table:not([class]) { display: table; width: 100%; font-size: .68rem; }
+.md-typeset .ae-matrix table:not([class]) th:not(:first-child),
+.md-typeset .ae-matrix table:not([class]) td:not(:first-child) { min-width: 0; width: 1%; padding-left: .45em; padding-right: .45em; white-space: nowrap; }

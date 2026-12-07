@@ -103,6 +103,10 @@ That's why you combine this camp with Camp 1.
 | Short `exp` | Minutes-long access tokens, just-in-time elevation, no static secrets in agent config |
 | `act` chain | Delegation claims and structured logs that name every agent in the chain |
 
+!!! info "Go deeper in the Azure guide"
+    Azure services, Bicep and policy samples, KQL detections and a review
+    checklist for this camp's risks: [ASI03 Identity & Privilege Abuse](../guide/risks/asi03-identity-privilege-abuse.md).
+
 ## Teaching points
 
 1. **Every agent gets its own identity.** "It runs as the user" is a bug report waiting to happen.

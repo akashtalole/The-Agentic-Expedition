@@ -121,6 +121,10 @@ pytest tests -k safe_eval
 | `call_budget` | Rate limits and quotas at an API gateway, per agent identity |
 | `destructive_needs_principal` | Human approval or a dry-run/preview step for destructive actions |
 
+!!! info "Go deeper in the Azure guide"
+    Azure services, Bicep and policy samples, KQL detections and a review
+    checklist for this camp's risks: [ASI02 Tool Misuse](../guide/risks/asi02-tool-misuse.md) · [ASI05 Unexpected Code Execution](../guide/risks/asi05-unexpected-code-execution.md).
+
 ## Teaching points
 
 1. **Tools are the agent's hands.** Secure them like a public API, because effectively they are one.
