@@ -175,6 +175,8 @@ drain the queues to the dead-letter queue, and resume one agent at a time.
 
 [:material-hiking: Camp 6 · Whispering Col](../../camps/camp-6-multi-agent.md): watch one spoofed message cascade through a planner and executor, then contain it.
 
+**Advanced:** [:material-carabiner: Route 5 · Avalanche Gully](../../advanced/route-5-avalanche-gully.md): a delegating fleet that per-agent limits can't bound.
+
 ## See also
 
 - Related: [ASI06 Memory Poisoning](asi06-memory-context-poisoning.md) · [ASI07 Inter-Agent Communication](asi07-inter-agent-communication.md) · [ASI10 Rogue Agents](asi10-rogue-agents.md)

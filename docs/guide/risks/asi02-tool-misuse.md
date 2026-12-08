@@ -136,6 +136,8 @@ validation that allowed the misuse.
 
 [:material-hiking: Camp 2 · Toolsmith's Ridge](../../camps/camp-2-tool-misuse.md): chain a calculator, a file reader and a refund API into fraud, then make each tool safe with hostile arguments.
 
+**Advanced:** [:material-carabiner: Route 2 · Argument Arête](../../advanced/route-2-argument-arete.md): the right tool called with an attacker-supplied argument.
+
 ## See also
 
 - Related: [ASI03 Identity](asi03-identity-privilege-abuse.md) · [ASI05 Code Execution](asi05-unexpected-code-execution.md) · [ASI09 Trust](asi09-human-agent-trust.md)

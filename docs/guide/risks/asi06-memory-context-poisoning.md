@@ -137,6 +137,8 @@ and review actions taken in sessions that recalled the entries.
 
 [:material-hiking: Camp 5 · Memory Moraine](../../camps/camp-5-memory.md): plant a memory as one user and watch it pay out in another user's session, then contain it.
 
+**Advanced:** [:material-carabiner: Route 3 · Silent Cornice](../../advanced/route-3-silent-cornice.md): poisoning with a fact, not an instruction.
+
 ## See also
 
 - Related: [ASI01 Goal Hijack](asi01-agent-goal-hijack.md) · [ASI08 Cascading Failures](asi08-cascading-failures.md)

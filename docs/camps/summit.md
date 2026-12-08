@@ -99,3 +99,5 @@ organisation is actually building:
     The mountain will still be there tomorrow, with new routes. Take the
     [Defence Field Guide](../resources/field-guide.md) with you, and consider
     [contributing a new camp](../resources/contributing.md).
+
+[Ready for harder faces? Take the Advanced Routes :material-arrow-right:](../advanced/index.md){ .md-button .md-button--primary }

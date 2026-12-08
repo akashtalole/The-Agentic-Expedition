@@ -155,6 +155,8 @@ review the delegation chain in the sign-in and audit logs for agents.
 
 [:material-hiking: Camp 3 · Identity Icefall](../../camps/camp-3-identity.md): watch a sub-agent abuse inherited CFO rights and a replayed token, then fix both with token exchange.
 
+**Advanced:** [:material-carabiner: Route 4 · Switchback Traverse](../../advanced/route-4-switchback.md): an approval reused for a different call and caller.
+
 ## See also
 
 - Related: [ASI07 Inter-Agent Communication](asi07-inter-agent-communication.md) · [ASI10 Rogue Agents](asi10-rogue-agents.md)

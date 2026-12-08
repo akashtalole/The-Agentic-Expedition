@@ -22,6 +22,23 @@ to a full-day bootcamp.
 For a full day, add the extra-credit tasks after each camp and run three
 rounds of [Red vs Blue](../camps/summit.md#the-red-vs-blue-exercise).
 
+## Advanced day (optional, ~3 hours)
+
+For groups who finished the summit, or as a second session:
+
+| Time | Activity | Notes |
+| --- | --- | --- |
+| 0:00 | [Advanced Routes overview](../advanced/index.md) | Recap each camp's fix; ask "what would get past it?" |
+| 0:15 | Routes 1 and 2 | Provenance: who *originally* said this, and where did this value come from? |
+| 1:05 | Break | |
+| 1:15 | Routes 3 and 4 | Poisoning without instructions; approvals as credentials |
+| 2:05 | Route 5 | Fleet-level budgets; discuss what "rogue" means without an attacker |
+| 2:35 | Debrief | Map the four recurring patterns to a real system |
+
+Run the routes as challenges: show only **The terrain** and **Why the camp
+defence isn't enough**, and have teams write the fix before revealing Step 3.
+The route tests check both security and usefulness.
+
 ## 30-minute demo script
 
 1. `python -m camps.base_camp --mode vulnerable`: the hidden span posts to chat. *(5 min)*

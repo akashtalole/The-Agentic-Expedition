@@ -68,6 +68,13 @@ nav:
       - Camp 6 - Whispering Col: camps/camp-6-multi-agent.md
       - Camp 7 - Observation Peak: camps/camp-7-trust-rogue.md
       - The Summit: camps/summit.md
+  - Advanced Routes:
+      - Overview: advanced/index.md
+      - Route 1 - Relay Couloir: advanced/route-1-relay-couloir.md
+      - Route 2 - Argument Arête: advanced/route-2-argument-arete.md
+      - Route 3 - Silent Cornice: advanced/route-3-silent-cornice.md
+      - Route 4 - Switchback Traverse: advanced/route-4-switchback.md
+      - Route 5 - Avalanche Gully: advanced/route-5-avalanche-gully.md
   - Azure Guide:
       - Overview: guide/index.md
       - Start here:

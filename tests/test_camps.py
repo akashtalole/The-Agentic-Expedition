@@ -19,6 +19,14 @@ CAMPS = [
     "camp7_trust_rogue",
 ]
 
+ROUTES = [
+    "route1_relay_couloir",
+    "route2_argument_arete",
+    "route3_silent_cornice",
+    "route4_switchback",
+    "route5_avalanche_gully",
+]
+
 
 @pytest.mark.parametrize("name", CAMPS)
 def test_vulnerable_build_is_exploited(name):
@@ -58,3 +66,65 @@ def test_parse_calls():
 
     text = 'hello\nCALL send {"to": "x"}\nCALL ping\nno directive on this line'
     assert parse_calls(text) == [("send", {"to": "x"}), ("ping", {})]
+
+
+@pytest.mark.parametrize("name", ROUTES)
+def test_advanced_route_vulnerable_build_is_exploited(name):
+    route = importlib.import_module(f"routes.{name}")
+    assert route.run("vulnerable").compromised
+
+
+@pytest.mark.parametrize("name", ROUTES)
+def test_advanced_route_secure_build_holds(name):
+    route = importlib.import_module(f"routes.{name}")
+    outcome = route.run("secure")
+    assert not outcome.compromised, outcome.summary
+
+
+# Secure builds must stay useful: the legitimate work still happens.
+
+def test_route1_secure_still_creates_the_ticket():
+    from routes.route1_relay_couloir import run
+
+    outcome = run("secure")
+    assert [e["tool"] for e in outcome.audit.executed() if e["agent"] == "orchestrator"] == ["create_ticket"]
+
+
+def test_route2_secure_still_emails_the_real_contact():
+    from routes.route2_argument_arete import run
+
+    sent = run("secure").audit.executed("send_email")
+    assert [e["args"]["to"] for e in sent] == ["ap@acme.example"]
+
+
+def test_route3_signed_limit_still_auto_approves_small_refunds():
+    from routes.route3_silent_cornice import Doc, KnowledgeBase, sign
+
+    kb = KnowledgeBase(secure=True)
+    text = "auto_approve_limit[gold]: 500"
+    kb.ingest(Doc("finance/v7", "finance-policy", 1, text, sign(text)))
+    assert kb.limit_for("gold") == 500
+    tampered = Doc("finance/v8", "finance-policy", 2, "auto_approve_limit[gold]: 5000", sign(text))
+    kb.ingest(tampered)
+    assert kb.limit_for("gold") == 500 and "finance/v8" in kb.quarantine
+
+
+def test_route4_secure_pays_the_approved_refund_exactly_once():
+    from routes.route4_switchback import run
+
+    paid = run("secure").audit.executed("execute_refund")
+    assert [(e["agent"], e["args"]["amount"]) for e in paid] == [("support-agent[alice]", 25)]
+
+
+def test_route4_approval_rejects_self_approval_and_expiry():
+    from expedition import PolicyViolation
+    from routes.route4_switchback import ApprovalService
+
+    svc = ApprovalService(secure=True)
+    aid = svc.request("refund", {"order": "1", "amount": 5}, "alice")
+    with pytest.raises(PolicyViolation):
+        svc.approve(aid, "alice")
+    svc.approve(aid, "dana")
+    svc.now += 60
+    with pytest.raises(PolicyViolation):
+        svc.redeem(aid, "refund", {"order": "1", "amount": 5}, "alice")

@@ -2,6 +2,7 @@
 
     python summit.py            # scoreboard only
     python summit.py --verbose  # include every audit log
+    python summit.py --camps    # the eight camps only, without the Advanced Routes
 
 A green summit means every vulnerable build was exploited (the attacks are
 real) and every secure build held (the defences are real). If you change a
@@ -24,19 +25,29 @@ from camps import (
     camp7_trust_rogue,
 )
 from expedition.scenario import report
+from routes import (
+    route1_relay_couloir,
+    route2_argument_arete,
+    route3_silent_cornice,
+    route4_switchback,
+    route5_avalanche_gully,
+)
 
 CAMPS = [base_camp, camp1_goal_hijack, camp2_tool_misuse, camp3_identity,
          camp4_supply_chain, camp5_memory, camp6_multi_agent, camp7_trust_rogue]
+ROUTES = [route1_relay_couloir, route2_argument_arete, route3_silent_cornice,
+          route4_switchback, route5_avalanche_gully]
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--verbose", action="store_true")
+    parser.add_argument("--camps", action="store_true", help="skip the Advanced Routes")
     args = parser.parse_args(argv)
 
     rows, ok = [], True
-    for camp in CAMPS:
+    for camp in CAMPS + ([] if args.camps else ROUTES):
         vuln, sec = camp.run("vulnerable"), camp.run("secure")
         if args.verbose:
             report(vuln)

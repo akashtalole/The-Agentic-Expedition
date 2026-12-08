@@ -154,6 +154,8 @@ memory entry, peer agent), and raise the tool's tier.
 
 [:material-hiking: Camp 7 · Observation Peak](../../camps/camp-7-trust-rogue.md): watch an agent talk an approver into a bad action, then rebuild the approval from structured data.
 
+**Advanced:** [:material-carabiner: Route 4 · Switchback Traverse](../../advanced/route-4-switchback.md): an honest approval tampered with and replayed.
+
 ## See also
 
 - Related: [ASI01 Goal Hijack](asi01-agent-goal-hijack.md) · [ASI02 Tool Misuse](asi02-tool-misuse.md) · [ASI10 Rogue Agents](asi10-rogue-agents.md)
