@@ -25,7 +25,7 @@ every one, then rope it back together with defences you can prove work.
 
 <div class="ae-stats" markdown>
 <div><strong>10 / 10</strong><span>OWASP ASI risks covered</span></div>
-<div><strong>8</strong><span>Camps + a summit</span></div>
+<div><strong>8 + 5</strong><span>Camps + advanced routes</span></div>
 <div><strong>0</strong><span>API keys or cloud bills</span></div>
 <div><strong>~4 h</strong><span>Base camp to summit</span></div>
 </div>
@@ -199,6 +199,15 @@ python summit.py                # the whole mountain at a glance
 ```
 
 Python 3.10 or newer is all you need. See [Prerequisites](prerequisites.md) for the details.
+
+## Advanced Routes
+
+Finished the summit? Five [Advanced Routes](advanced/index.md) start from a
+system that already has a camp's defence, and get through anyway:
+instruction laundering between agents, parameter pollution, poisoning with
+plain facts, approval replay, and a runaway agent fleet.
+
+[Take the Advanced Routes :material-carabiner:](advanced/index.md){ .md-button }
 
 ## Take it to production on Azure
 

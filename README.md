@@ -27,6 +27,32 @@ deliberately vulnerable agent, then fix it with defences you can prove work.
 
 All ten ASI risks are covered.
 
+### Advanced Routes and the Watchtower
+
+Five harder, multi-stage scenarios that get past a camp's defence (`labs/routes/`):
+
+| Route | Name | OWASP | The lesson |
+| --- | --- | --- | --- |
+| 1 | Relay Couloir | ASI01 × ASI07 | Directives laundered through a trusted agent hand-off; fix with taint that survives hops |
+| 2 | Argument Arête | ASI02 | Right tool, attacker's argument; fix with provenance for every argument value |
+| 3 | Silent Cornice | ASI06 × ASI04 | Poisoning with a number, not an instruction; fix with signed knowledge and a hard ceiling |
+| 4 | Switchback Traverse | ASI09 × ASI03 | An honest approval reused and replayed; fix by binding approvals to the exact call |
+| 5 | Avalanche Gully | ASI08 × ASI10 | Per-agent limits can't bound a delegating fleet; fix with budgets in the task envelope |
+
+The **Watchtower** (`labs/watchtower.py`) is a blue-team detection lab: ten generic rules
+scan every scenario's audit log and print a coverage matrix. CI fails if any successful
+attack goes undetected.
+
+```bash
+cd labs
+python summit.py           # did every defence hold?
+python watchtower.py       # would we have seen every attack?
+python summit.py --json    # machine-readable output (also: watchtower.py --json)
+```
+
+Checklists on the site (review checklists, extra credit) can be ticked off; progress is
+saved in your browser only.
+
 ## Every camp: vulnerable → exploit → fix → validate
 
 ```bash
@@ -56,8 +82,11 @@ the matching camp.
 ```text
 labs/
   expedition/     # ~200-line agent runtime: model, loop, tools, policies, audit log
+                  # (+ detect.py: Watchtower detection rules)
   camps/          # one module per camp, each with vulnerable and secure builds
-  summit.py       # scoreboard: runs every camp in both modes
+  routes/         # Advanced Routes: multi-stage attacks past a camp defence
+  summit.py       # scoreboard: runs every camp and route in both modes
+  watchtower.py   # detection coverage: generic rules over every audit log
 tests/            # CI: every vulnerable build exploited, every secure build holds
 docs/             # MkDocs Material site (published to GitHub Pages)
   guide/          # Agentic AI Security Guidance for Azure (ASI01-ASI10)

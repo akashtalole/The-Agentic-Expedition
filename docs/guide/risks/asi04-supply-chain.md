@@ -147,6 +147,8 @@ tampered definition, and treat any data those sessions handled as exposed.
 
 [:material-hiking: Camp 4 · Supply Line Pass](../../camps/camp-4-supply-chain.md): get owned by a malicious update and a poisoned description, then fix it with a hash-pinned lockfile.
 
+**Advanced:** [:material-carabiner: Route 3 · Silent Cornice](../../advanced/route-3-silent-cornice.md): poisoned knowledge ingested from an editable source.
+
 ## See also
 
 - Related: [ASI01 Goal Hijack](asi01-agent-goal-hijack.md) · [ASI02 Tool Misuse](asi02-tool-misuse.md)

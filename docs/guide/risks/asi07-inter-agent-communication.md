@@ -146,6 +146,8 @@ keys that could have been exposed.
 
 [:material-hiking: Camp 6 · Whispering Col](../../camps/camp-6-multi-agent.md): spoof and replay agent messages, then add signed envelopes with nonces.
 
+**Advanced:** [:material-carabiner: Route 1 · Relay Couloir](../../advanced/route-1-relay-couloir.md): authenticated hand-offs that still carry untrusted content.
+
 ## See also
 
 - Related: [ASI03 Identity](asi03-identity-privilege-abuse.md) · [ASI08 Cascading Failures](asi08-cascading-failures.md)

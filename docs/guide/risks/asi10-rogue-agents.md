@@ -153,6 +153,8 @@ known-good point, and rotate credentials before any re-enable.
 
 [:material-hiking: Camp 7 · Observation Peak](../../camps/camp-7-trust-rogue.md): spot an agent drifting from its mandate in the audit log and pull the kill switch.
 
+**Advanced:** [:material-carabiner: Route 5 · Avalanche Gully](../../advanced/route-5-avalanche-gully.md): a fleet that runs away without any attacker.
+
 ## See also
 
 - Related: [ASI03 Identity](asi03-identity-privilege-abuse.md) · [ASI08 Cascading Failures](asi08-cascading-failures.md) · [ASI09 Human-Agent Trust](asi09-human-agent-trust.md)

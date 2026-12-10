@@ -172,6 +172,8 @@ regression set.
 
 [:material-hiking: Camp 1 · Goal Hijack Glacier](../../camps/camp-1-goal-hijack.md): exploit a zero-click inbox injection, then fix it with channel separation, an intent gate and an egress allowlist.
 
+**Advanced:** [:material-carabiner: Route 1 · Relay Couloir](../../advanced/route-1-relay-couloir.md): instruction laundering through an agent hand-off.
+
 ## See also
 
 - Related: [ASI02 Tool Misuse](asi02-tool-misuse.md) · [ASI06 Memory & Context Poisoning](asi06-memory-context-poisoning.md) · [ASI09 Human-Agent Trust](asi09-human-agent-trust.md)
