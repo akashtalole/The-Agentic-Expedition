@@ -50,8 +50,19 @@ python watchtower.py       # would we have seen every attack?
 python summit.py --json    # machine-readable output (also: watchtower.py --json)
 ```
 
-Checklists on the site (review checklists, extra credit) can be ticked off; progress is
-saved in your browser only.
+The **Grand Traverse** (`labs/traverse.py`) is the capstone: one kill chain across two agents,
+four attack variants and five controls you can switch on and off. No single control stops
+every variant; find the smallest set that does.
+
+```bash
+python traverse.py                      # coverage matrix + minimal control sets
+python traverse.py --controls C2,C4     # try your own combination
+```
+
+On the site, the **Agent Threat Modeler** turns a short description of your agent into a
+ranked OWASP ASI risk profile with links to the relevant camps, routes and guide pages.
+Checklists (review checklists, extra credit) can be ticked off. Both keep their data in
+your browser only.
 
 ## Every camp: vulnerable → exploit → fix → validate
 
@@ -87,6 +98,7 @@ labs/
   routes/         # Advanced Routes: multi-stage attacks past a camp defence
   summit.py       # scoreboard: runs every camp and route in both modes
   watchtower.py   # detection coverage: generic rules over every audit log
+  traverse.py     # Grand Traverse: kill chain x control coverage matrix
 tests/            # CI: every vulnerable build exploited, every secure build holds
 docs/             # MkDocs Material site (published to GitHub Pages)
   guide/          # Agentic AI Security Guidance for Azure (ASI01-ASI10)

@@ -55,6 +55,7 @@ extra_css:
 
 extra_javascript:
   - javascripts/progress.js
+  - javascripts/threat-modeler.js
 
 nav:
   - Home: index.md
@@ -79,6 +80,7 @@ nav:
       - Route 4 - Switchback Traverse: advanced/route-4-switchback.md
       - Route 5 - Avalanche Gully: advanced/route-5-avalanche-gully.md
       - Watchtower - Detection Lab: advanced/watchtower.md
+      - The Grand Traverse: advanced/grand-traverse.md
   - Azure Guide:
       - Overview: guide/index.md
       - Start here:
@@ -100,6 +102,7 @@ nav:
           - Crosswalk: guide/crosswalk.md
           - Glossary: guide/glossary.md
   - Resources:
+      - Agent Threat Modeler: resources/threat-modeler.md
       - Defence Field Guide: resources/field-guide.md
       - Facilitator Guide: resources/facilitator-guide.md
       - Contributing: resources/contributing.md

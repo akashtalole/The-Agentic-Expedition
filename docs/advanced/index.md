@@ -19,6 +19,13 @@ the defence you built at a camp**, and gets through anyway.
 | [Route 4 · Switchback Traverse](route-4-switchback.md) | ASI09 × ASI03 | Honest approval cards (Camp 7) | Approvals bound to the exact call, requester and time |
 | [Route 5 · Avalanche Gully](route-5-avalanche-gully.md) | ASI08 × ASI10 | Per-agent limits (Camp 6) | Budgets carried in the task envelope |
 
+## Finish with the Grand Traverse
+
+The [Grand Traverse](grand-traverse.md) is the capstone: one kill chain from
+a support ticket to a customer-data export, four attack variants and five
+controls you can switch on and off. No single control stops every variant.
+Your job is to find the smallest set that does, and decide which set you'd ship.
+
 ## Then climb the Watchtower
 
 Prevention is half the job. The [Watchtower](watchtower.md) runs every
@@ -37,6 +44,7 @@ python -m routes.route1_relay_couloir --mode both
 python summit.py                 # camps + routes
 python summit.py --camps         # camps only
 python watchtower.py             # detection coverage for every scenario
+python traverse.py               # the Grand Traverse control matrix
 ```
 
 !!! tip "Try the route before reading the fix"
