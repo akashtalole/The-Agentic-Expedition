@@ -25,6 +25,9 @@ jobs:
       - name: Summit scoreboard
         working-directory: labs
         run: python summit.py
+      - name: Watchtower detection coverage
+        working-directory: labs
+        run: python watchtower.py
 
   docs:
     runs-on: ubuntu-latest

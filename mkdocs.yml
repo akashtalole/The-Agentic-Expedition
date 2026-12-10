@@ -53,6 +53,9 @@ theme:
 extra_css:
   - stylesheets/extra.css
 
+extra_javascript:
+  - javascripts/progress.js
+
 nav:
   - Home: index.md
   - Before You Climb:
@@ -75,6 +78,7 @@ nav:
       - Route 3 - Silent Cornice: advanced/route-3-silent-cornice.md
       - Route 4 - Switchback Traverse: advanced/route-4-switchback.md
       - Route 5 - Avalanche Gully: advanced/route-5-avalanche-gully.md
+      - Watchtower - Detection Lab: advanced/watchtower.md
   - Azure Guide:
       - Overview: guide/index.md
       - Start here:

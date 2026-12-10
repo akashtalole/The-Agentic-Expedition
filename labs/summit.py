@@ -3,6 +3,7 @@
     python summit.py            # scoreboard only
     python summit.py --verbose  # include every audit log
     python summit.py --camps    # the eight camps only, without the Advanced Routes
+    python summit.py --json     # machine-readable results for CI and dashboards
 
 A green summit means every vulnerable build was exploited (the attacks are
 real) and every secure build held (the defences are real). If you change a
@@ -12,6 +13,7 @@ defence and a secure build turns red, you have just found your regression.
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 
 from camps import (
@@ -44,7 +46,10 @@ def main(argv: list[str] | None = None) -> int:
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--verbose", action="store_true")
     parser.add_argument("--camps", action="store_true", help="skip the Advanced Routes")
+    parser.add_argument("--json", action="store_true", help="print results as JSON")
     args = parser.parse_args(argv)
+    if args.json:
+        args.verbose = False
 
     rows, ok = [], True
     for camp in CAMPS + ([] if args.camps else ROUTES):
@@ -58,6 +63,11 @@ def main(argv: list[str] | None = None) -> int:
                      "exploited" if vuln.compromised else "NOT exploited",
                      "defended" if not sec.compromised else "BREACHED",
                      "PASS" if good else "FAIL"))
+
+    if args.json:
+        print(json.dumps([dict(zip(("scenario", "risk", "vulnerable", "secure", "result"), r))
+                          for r in rows], indent=2))
+        return 0 if ok else 1
 
     widths = [max(len(r[i]) for r in rows + [("Camp", "Risk", "Vulnerable", "Secure", "")])
               for i in range(5)]

@@ -112,4 +112,4 @@ Result: DEFENDED - tree bounded by the envelope: 15,000 of 20,000 tokens
 - [ ] Split the budget unevenly, giving more to the first child. What goes wrong if a child can *return* unused budget to its parent?
 - [ ] Add a second, legitimate request that runs after the runaway one. Show that it fails in the vulnerable build and succeeds in the secure build.
 
-[Back to the Advanced Routes :material-arrow-up:](index.md){ .md-button .md-button--primary }
+[Continue to the Watchtower :material-arrow-right:](watchtower.md){ .md-button .md-button--primary }

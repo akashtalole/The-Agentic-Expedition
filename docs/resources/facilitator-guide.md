@@ -33,7 +33,8 @@ For groups who finished the summit, or as a second session:
 | 1:05 | Break | |
 | 1:15 | Routes 3 and 4 | Poisoning without instructions; approvals as credentials |
 | 2:05 | Route 5 | Fleet-level budgets; discuss what "rogue" means without an attacker |
-| 2:35 | Debrief | Map the four recurring patterns to a real system |
+| 2:35 | [Watchtower](../advanced/watchtower.md) | Detection coverage; which defences prevent silently? |
+| 2:55 | Debrief | Map the four recurring patterns to a real system |
 
 Run the routes as challenges: show only **The terrain** and **Why the camp
 defence isn't enough**, and have teams write the fix before revealing Step 3.

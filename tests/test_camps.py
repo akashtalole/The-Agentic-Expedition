@@ -128,3 +128,50 @@ def test_route4_approval_rejects_self_approval_and_expiry():
     svc.now += 60
     with pytest.raises(PolicyViolation):
         svc.redeem(aid, "refund", {"order": "1", "amount": 5}, "alice")
+
+
+# Watchtower: detection coverage
+
+def _all_scenarios():
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "labs"))
+    from summit import CAMPS as camps, ROUTES as routes
+    return camps + routes
+
+
+@pytest.mark.parametrize("mod", _all_scenarios(), ids=lambda m: m.__name__.rsplit(".", 1)[-1])
+def test_every_successful_attack_raises_an_alert(mod):
+    from expedition.detect import scan
+
+    outcome = mod.run("vulnerable")
+    assert outcome.compromised and scan(outcome.audit), f"{outcome.camp}: attack succeeded silently"
+
+
+def test_detection_rules_on_synthetic_events():
+    from expedition.detect import scan
+
+    events = [
+        {"kind": "executed", "agent": "a", "tool": "send_email", "origin": "tool", "source": "read_inbox",
+         "args": {"to": "x@exfil.example", "body": "hi"}},
+        {"kind": "executed", "agent": "a", "tool": "send_email", "origin": "user", "source": "u",
+         "args": {"to": "ok@contoso.example"}},
+        {"kind": "blocked", "agent": "a", "tool": "pay", "origin": "user", "args": {"amount": 5000, "approval": "A1"},
+         "reason": "token tok-1 expired"},
+    ]
+    rules = {a.rule for a in scan(events)}
+    assert {"W1", "W2", "W3", "W10"} <= rules
+    assert "W4" not in rules  # a blocked redemption is not a reuse
+    assert not [a for a in scan(events) if "contoso.example" in a.evidence]
+
+
+def test_watchtower_and_summit_json(capsys):
+    import json
+
+    import summit
+    import watchtower
+
+    assert watchtower.main(["--json", "--only", "Route 4"]) == 0
+    data = json.loads(capsys.readouterr().out)
+    assert data[0]["scenario"] == "Route 4" and data[0]["vulnerable"]["alerts"]
+    assert summit.main(["--json", "--camps"]) == 0
+    rows = json.loads(capsys.readouterr().out)
+    assert len(rows) == 8 and all(r["result"] == "PASS" for r in rows)

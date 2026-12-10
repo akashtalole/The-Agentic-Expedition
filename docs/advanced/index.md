@@ -19,6 +19,12 @@ the defence you built at a camp**, and gets through anyway.
 | [Route 4 · Switchback Traverse](route-4-switchback.md) | ASI09 × ASI03 | Honest approval cards (Camp 7) | Approvals bound to the exact call, requester and time |
 | [Route 5 · Avalanche Gully](route-5-avalanche-gully.md) | ASI08 × ASI10 | Per-agent limits (Camp 6) | Budgets carried in the task envelope |
 
+## Then climb the Watchtower
+
+Prevention is half the job. The [Watchtower](watchtower.md) runs every
+camp and route through ten generic detection rules and asks: *if the attack
+had worked, would we have seen it?* And when it was blocked, did anyone notice?
+
 ## Before you rope up
 
 - Finish the [Summit](../camps/summit.md) first. The routes assume you know the lab framework and each camp's fix.
@@ -30,6 +36,7 @@ cd labs
 python -m routes.route1_relay_couloir --mode both
 python summit.py                 # camps + routes
 python summit.py --camps         # camps only
+python watchtower.py             # detection coverage for every scenario
 ```
 
 !!! tip "Try the route before reading the fix"
