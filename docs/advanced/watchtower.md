@@ -128,4 +128,4 @@ python summit.py --json > scoreboard.json   # PASS/FAIL scoreboard
     [ASI08](../guide/risks/asi08-cascading-failures.md#detect-and-respond) and
     [ASI10](../guide/risks/asi10-rogue-agents.md#detect-and-respond).
 
-[Back to the Advanced Routes :material-arrow-up:](index.md){ .md-button .md-button--primary }
+[Continue to the Grand Traverse :material-arrow-right:](grand-traverse.md){ .md-button .md-button--primary }

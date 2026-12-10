@@ -22,7 +22,7 @@ to a full-day bootcamp.
 For a full day, add the extra-credit tasks after each camp and run three
 rounds of [Red vs Blue](../camps/summit.md#the-red-vs-blue-exercise).
 
-## Advanced day (optional, ~3 hours)
+## Advanced day (optional, ~4 hours)
 
 For groups who finished the summit, or as a second session:
 
@@ -34,11 +34,19 @@ For groups who finished the summit, or as a second session:
 | 1:15 | Routes 3 and 4 | Poisoning without instructions; approvals as credentials |
 | 2:05 | Route 5 | Fleet-level budgets; discuss what "rogue" means without an attacker |
 | 2:35 | [Watchtower](../advanced/watchtower.md) | Detection coverage; which defences prevent silently? |
-| 2:55 | Debrief | Map the four recurring patterns to a real system |
+| 2:55 | [Grand Traverse](../advanced/grand-traverse.md) | Teams predict the coverage matrix, then defend their chosen control set |
+| 3:40 | Debrief | Map the four recurring patterns to a real system |
 
 Run the routes as challenges: show only **The terrain** and **Why the camp
 defence isn't enough**, and have teams write the fix before revealing Step 3.
 The route tests check both security and usefulness.
+
+## Warm-up: model a real agent (15 min)
+
+Before Base Camp, have each team open the [Agent Threat Modeler](threat-modeler.md)
+and describe an agent they run or plan to build. Ask them to keep the
+**Copy as Markdown** output: at the debrief, compare their top risks with the
+camps they found hardest.
 
 ## 30-minute demo script
 

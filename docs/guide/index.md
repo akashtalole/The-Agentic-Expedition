@@ -53,6 +53,13 @@ Azure controls, deployable samples, detection queries and a review checklist.
     Every risk page ends with **Try it hands-on**, linking to the
     [Expedition camp](../index.md#the-expedition-route) where you exploit and fix it.
 
+-   :material-clipboard-check-outline:{ .lg .middle } **Not sure where to start?**
+
+    ---
+
+    Describe your agent in the [Agent Threat Modeler](../resources/threat-modeler.md)
+    and get the risks that apply to it, ranked, with the pages to read first.
+
 </div>
 
 ## The Top 10 { #the-top-10 }

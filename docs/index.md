@@ -205,7 +205,10 @@ Python 3.10 or newer is all you need. See [Prerequisites](prerequisites.md) for 
 Finished the summit? Five [Advanced Routes](advanced/index.md) start from a
 system that already has a camp's defence, and get through anyway:
 instruction laundering between agents, parameter pollution, poisoning with
-plain facts, approval replay, and a runaway agent fleet.
+plain facts, approval replay, and a runaway agent fleet. Then check what your
+SOC would have seen at the [Watchtower](advanced/watchtower.md), and finish
+with the [Grand Traverse](advanced/grand-traverse.md): one kill chain, four
+attack variants, and five controls to combine.
 
 [Take the Advanced Routes :material-carabiner:](advanced/index.md){ .md-button }
 
@@ -218,6 +221,7 @@ samples, KQL detections and review checklists.
 
 [Open the Azure guide :material-microsoft-azure:](guide/index.md){ .md-button }
 [Secure Agent Baseline](guide/start/baseline.md){ .md-button }
+[Model your agent's risks](resources/threat-modeler.md){ .md-button }
 
 ## Who should climb
 

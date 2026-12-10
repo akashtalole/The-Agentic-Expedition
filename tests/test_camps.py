@@ -175,3 +175,63 @@ def test_watchtower_and_summit_json(capsys):
     assert summit.main(["--json", "--camps"]) == 0
     rows = json.loads(capsys.readouterr().out)
     assert len(rows) == 8 and all(r["result"] == "PASS" for r in rows)
+
+
+# The Grand Traverse: defence in depth as a coverage problem
+
+def test_traverse_no_controls_every_variant_succeeds():
+    from routes.grand_traverse import VARIANTS, run
+
+    assert all(run(v, set()).compromised for v in VARIANTS)
+
+
+def test_traverse_all_controls_every_variant_fails():
+    from routes.grand_traverse import CONTROLS, VARIANTS, run
+
+    assert not any(run(v, set(CONTROLS)).compromised for v in VARIANTS)
+
+
+def test_traverse_single_control_coverage():
+    from routes.grand_traverse import coverage
+
+    expected = {"C1": {"V1", "V4"}, "C2": {"V1", "V2", "V4"}, "C3": {"V1", "V2", "V4"},
+                "C4": {"V3"}, "C5": {"V1", "V2", "V3"}}
+    for control, stops in expected.items():
+        assert {v for v, ok in coverage({control}).items() if ok} == stops, control
+
+
+def test_traverse_no_single_control_is_enough():
+    from routes.grand_traverse import minimal_covering_sets
+
+    minimal = minimal_covering_sets()
+    assert minimal and all(len(s) == 2 for s in minimal)
+    assert frozenset({"C2", "C4"}) in minimal
+
+
+def test_traverse_cli(capsys):
+    import json
+
+    import traverse
+
+    assert traverse.main(["--json", "--controls", "C3,C5"]) == 0
+    data = json.loads(capsys.readouterr().out)
+    assert all(v["stopped"] for v in data["variants"].values())
+    with pytest.raises(SystemExit):
+        traverse.main(["--controls", "C9"])
+
+
+def test_threat_modeler_links_point_at_real_pages():
+    import re
+
+    docs = Path(__file__).resolve().parents[1] / "docs"
+    js = (docs / "javascripts" / "threat-modeler.js").read_text()
+    guides = re.findall(r'guide: "([\w-]+)"', js)
+    camps = re.findall(r'camp: \["Camp \d", "([\w-]+)"\]', js)
+    routes = re.findall(r'route: \["Route \d", "([\w-]+)"\]', js)
+    assert len(guides) == 10 and len(camps) == 10 and len(routes) == 9
+    for slug in guides:
+        assert (docs / "guide" / "risks" / f"{slug}.md").exists(), slug
+    for slug in camps:
+        assert (docs / "camps" / f"{slug}.md").exists(), slug
+    for slug in routes:
+        assert (docs / "advanced" / f"{slug}.md").exists(), slug
