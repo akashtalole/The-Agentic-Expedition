@@ -36,6 +36,41 @@ Result: EXPLOITED - a hidden span on a web page posted to #general as you
 
 If you do, your gear works. Head to [Base Camp](camps/base-camp.md).
 
+## Check your whole kit
+
+Base Camp proves Python works. These commands prove everything else
+does. Together they take a few seconds.
+
+```bash
+# from labs/
+python summit.py        # every camp and route: ends with "Summit reached."
+python watchtower.py    # detection coverage: ends with "Every successful attack was detected."
+python traverse.py      # the Grand Traverse control matrix
+
+# from the repository root, after pip install pytest
+pytest tests -q         # the validation suite: all tests pass
+```
+
+Every lab accepts `--help`. Camps and routes take `--mode vulnerable`,
+`--mode secure` or `--mode both`, and `-q` for a shorter audit log.
+
+## Troubleshooting
+
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| `No module named 'camps'` | You ran the lab from the repository root | `cd labs` first. The labs are run as modules from that folder. |
+| An error before the first audit line | Python older than 3.10 (CI tests 3.10, 3.12 and 3.13) | Check `python --version`. On Windows try `py -3.12`; on macOS and Linux try `python3`. |
+| `python` isn't found on Windows | Only the `py` launcher is on the PATH | Use `py -m camps.base_camp --mode vulnerable`. |
+| `pytest: command not found` | pytest isn't installed for this Python | `python -m pip install pytest`, then `python -m pytest tests -q`. |
+| The output looks different from the docs | You edited a lab while experimenting | `git stash` (or `git checkout -- labs`) restores the original, and `git stash pop` brings your changes back. |
+| Corporate proxy blocks `pip install` | No internet access for packages | You only need pytest for the test suite. The labs themselves need nothing beyond Python. |
+| Codespace opens but nothing runs | Terminal opened outside the repo | `cd /workspaces/The-Agentic-Expedition/labs`. |
+
+!!! tip "Work on a branch"
+    Before you start changing labs, run `git switch -c my-expedition`. You
+    can then compare your fixes with the originals using `git diff main`,
+    and reset any camp without losing the others.
+
 ## Why a simulated model?
 
 Real LLMs are probabilistic: the same injection may land 7 times out of 10,
